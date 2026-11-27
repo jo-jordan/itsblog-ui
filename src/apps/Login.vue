@@ -35,7 +35,7 @@ import { useSessionStore } from '../store/session'
 import { useWindowsStore } from '../store/windows'
 import site from '../config/site'
 import appleLogo from '../assets/macos-x-logo.png'
-import avatar from '../assets/logo.png'
+import avatar from '../assets/avatar.jpg'
 
 export default {
   name: 'Login',
@@ -133,7 +133,7 @@ export default {
   padding: 3px;
   border: 1px solid #9c9c9c;
   border-radius: 4px;
-  object-fit: contain;
+  object-fit: cover;
   background: #fff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
 }
