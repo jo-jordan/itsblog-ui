@@ -32,7 +32,7 @@
 import { useWindowsStore } from '../store/windows'
 import site from '../config/site'
 import { localize } from '../i18n'
-import avatar from '../assets/logo.png'
+import avatar from '../assets/avatar.jpg'
 
 export default {
   name: 'AddressBook',
@@ -109,7 +109,7 @@ export default {
   padding: 4px;
   border: 1px solid #b5b5b5;
   border-radius: 4px;
-  object-fit: contain;
+  object-fit: cover;
   background: #fff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
