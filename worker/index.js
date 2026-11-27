@@ -1,10 +1,11 @@
 import { Hono } from 'hono'
 import { HTTPException } from 'hono/http-exception'
 import api from './api'
+import { refreshNews } from './news/refresh'
 import { errorMessage, message, requestLocale } from './messages'
 
 // Runs in front of the static Vue build: canonicalises www.edgeless.me,
-// serves the footprints API and its photos, and hands everything else to
+// serves the footprints and news API and the photos, and hands everything else to
 // the asset server.
 const app = new Hono()
 
@@ -50,4 +51,10 @@ app.onError((err, c) => {
   return c.json({ error: message(requestLocale(c), 'serverError') }, 500)
 })
 
-export default app
+export default {
+  fetch: app.fetch,
+  // The cron triggers in wrangler.jsonc gather the AI news twice a day
+  scheduled(event, env, ctx) {
+    ctx.waitUntil(refreshNews(env, 'cron'))
+  }
+}

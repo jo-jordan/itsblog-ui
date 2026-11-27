@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e4e8ee"/>
+    </linearGradient>
+    <linearGradient id="back" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9edf2"/>
+      <stop offset="1" stop-color="#c3cad3"/>
+    </linearGradient>
+    <linearGradient id="photo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8fc4fb"/>
+      <stop offset="0.55" stop-color="#3d80df"/>
+      <stop offset="1" stop-color="#1d4f9c"/>
+    </linearGradient>
+    <linearGradient id="gel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c7e1fc"/>
+      <stop offset="0.45" stop-color="#9fcbf8"/>
+      <stop offset="0.5" stop-color="#5ea7f2"/>
+      <stop offset="1" stop-color="#a6dcff"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff6b0"/>
+      <stop offset="0.5" stop-color="#ffd23a"/>
+      <stop offset="1" stop-color="#ff9d00" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#000" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="64" cy="114" rx="52" ry="7" fill="url(#shadow)"/>
+
+  <!-- Folded back page -->
+  <path d="M22 26h80c3 0 5 2 5 5v72c0 3-2 5-5 5H22z" fill="url(#back)" stroke="#7d8792" stroke-width="2"/>
+  <!-- Front page -->
+  <path d="M14 20h82c3 0 5 2 5 5v78c0 3-2 5-5 5H20c-4 0-6-2-6-6z" fill="url(#paper)" stroke="#6b737d" stroke-width="2"/>
+
+  <!-- Masthead -->
+  <rect x="22" y="28" width="70" height="9" rx="2" fill="#2a2f36"/>
+  <path d="M22 41h70" stroke="#2a2f36" stroke-width="1.5"/>
+
+  <!-- Picture -->
+  <rect x="22" y="46" width="36" height="28" rx="2" fill="url(#photo)" stroke="#173f7c" stroke-width="1.2"/>
+  <path d="M22 70l10-10 8 7 7-5 11 10v2H22z" fill="#173f7c" opacity=".55"/>
+  <circle cx="49" cy="54" r="3.5" fill="#fff" opacity=".8"/>
+
+  <!-- Columns of text -->
+  <g stroke="#9aa3ae" stroke-width="2.6" stroke-linecap="round">
+    <path d="M64 48h28M64 55h28M64 62h22M64 69h28"/>
+    <path d="M22 82h70M22 89h70M22 96h48"/>
+  </g>
+
+  <!-- Glossy Aqua bubble with the AI spark -->
+  <circle cx="96" cy="92" r="24" fill="url(#glow)" opacity=".55"/>
+  <circle cx="96" cy="92" r="17" fill="url(#gel)" stroke="#2a5fa8" stroke-width="2"/>
+  <path d="M96 80l3 7.5 7.5 3-7.5 3-3 7.5-3-7.5-7.5-3 7.5-3z" fill="#fff" stroke="#1d4f9c" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M105 79l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#fff"/>
+  <ellipse cx="96" cy="83" rx="12" ry="6" fill="url(#gloss)"/>
+</svg>

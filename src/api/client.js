@@ -43,6 +43,15 @@ export const footprints = {
   reverse: (lat, lng) => request(`/admin/reverse?lat=${lat}&lng=${lng}`)
 }
 
+export const news = {
+  overview: () => request('/news'),
+  day: day => request(`/news/days/${day}`),
+  favorites: () => request('/news/favorites'),
+  search: q => request(`/news/search?q=${encodeURIComponent(q)}`),
+  refresh: () => request('/admin/news/refresh', { method: 'POST' }),
+  favorite: (id, on) => request(`/admin/news/${id}/favorite`, { method: on ? 'PUT' : 'DELETE' })
+}
+
 export const session = {
   get: () => request('/session'),
   login: password => request('/session', { method: 'POST', body: { password }}),

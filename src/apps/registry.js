@@ -10,6 +10,7 @@ import footprintsIcon from '../assets/icons/footprints.svg'
 import loginIcon from '../assets/logo.png'
 import toolboxIcon from '../assets/icons/toolbox.svg'
 import labsIcon from '../assets/icons/labs.svg'
+import newsIcon from '../assets/icons/news.svg'
 import { t } from '../i18n'
 
 // Every window on the desktop belongs to one of these applications. Translated
@@ -68,6 +69,13 @@ export const apps = {
     component: defineAsyncComponent(() => import('./Toolbox.vue')),
     size: { width: 860, height: 560 }
   },
+  // AI news gathered twice a day by the Worker, with an archive and favourites
+  news: {
+    get name() { return t('apps.news') },
+    icon: newsIcon,
+    component: defineAsyncComponent(() => import('./News.vue')),
+    size: { width: 1080, height: 680 }
+  },
   // Launcher for the side projects that live on their own subdomains
   labs: {
     get name() { return t('apps.labs') },
@@ -93,4 +101,4 @@ export const apps = {
 }
 
 // Order of the application icons in the Dock
-export const dockApps = ['finder', 'mail', 'sherlock', 'addressBook', 'toolbox', 'labs', 'footprints', 'preferences']
+export const dockApps = ['finder', 'mail', 'sherlock', 'addressBook', 'toolbox', 'labs', 'news', 'footprints', 'preferences']

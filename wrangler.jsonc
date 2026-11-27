@@ -2,7 +2,7 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "itsblog",
   "compatibility_date": "2026-10-08",
-  // Worker in front of the static Vue build: www redirect, footprints API, photos.
+  // Worker in front of the static Vue build: www redirect, footprints and news API, photos.
   "main": "./worker/index.js",
   "assets": {
     "directory": "./itsblog-ui",
@@ -21,6 +21,10 @@
   "r2_buckets": [
     { "binding": "MEDIA", "bucket_name": "itsblog-media" }
   ],
+  // Translates news that is neither Chinese nor English
+  "ai": { "binding": "AI" },
+  // AI 日报 refreshes at 08:00 and 20:00 Beijing time
+  "triggers": { "crons": ["0 0,12 * * *"] },
   "observability": { "enabled": true },
   // Cloudflare creates the DNS records and certificates on deploy.
   // Existing DNS records for these hostnames must be deleted first.

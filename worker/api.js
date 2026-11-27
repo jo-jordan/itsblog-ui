@@ -3,6 +3,7 @@ import { HTTPException } from 'hono/http-exception'
 import { isAdmin, isConfigured, login, logout, requireAdmin } from './auth'
 import { id, photoInput, placeInput, visitInput } from './validate'
 import { apiError } from './messages'
+import { news, newsAdmin } from './news/api'
 
 const IMAGE_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/avif': 'avif' }
 const MAX_PHOTO_BYTES = 15 * 1024 * 1024
@@ -119,6 +120,8 @@ api.get('/places', async c => {
 })
 
 api.get('/places/:id', async c => c.json(await loadPlace(c.env.DB, id(c.req.param('id')), await isAdmin(c))))
+
+api.route('/news', news)
 
 // ---- Session ------------------------------------------------------------
 
@@ -287,6 +290,8 @@ admin.get('/reverse', async c => {
   const result = await nominatim('reverse', { lat: String(lat), lon: String(lng), zoom: '14' })
   return c.json(result && !result.error ? geocodeJson(result) : null)
 })
+
+admin.route('/news', newsAdmin)
 
 api.route('/admin', admin)
 
