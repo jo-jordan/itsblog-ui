@@ -14,7 +14,8 @@ export default {
   email: 'jojordanbless@gmail.com',
   links: [
     { label: { 'zh-CN': '主页', en: 'Home page' }, value: 'edgeless.me', href: 'https://edgeless.me' },
-    { label: 'GitHub', value: 'jo-jordan', href: 'https://github.com/jo-jordan' }
+    { label: 'GitHub', value: 'jo-jordan', href: 'https://github.com/jo-jordan' },
+    { label: 'YouTube', value: '@ethan-the-chef', href: 'https://www.youtube.com/@ethan-the-chef' }
   ],
   sourceUrl: 'https://github.com/jo-jordan/itsblog-ui'
 }
